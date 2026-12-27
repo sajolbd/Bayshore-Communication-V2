@@ -16,7 +16,7 @@ import { CtaBanner } from "@/components/Shared";
 export const metadata: Metadata = {
   title: "Contact & Get a Proposal | Bayshore Communication",
   description:
-    "Tell us what you’re building and get a clear written proposal with scope, milestones and fixed or phased pricing within 1 business day from Bayshore Communication.",
+    "Experience real results with Bayshore Communication. Submit your project brief and get a written proposal with scope, milestones and transparent pricing within 1 business day.",
 };
 
 const proposalHighlights = [
@@ -107,7 +107,7 @@ const proposalFaqs = [
   ],
   [
     "What if my budget or timeline isn’t completely finalized yet?",
-    "That’s completely fine—many clients reach out while still exploring options. Select “Flexible / Not sure yet” or “Not finalized yet” and we’ll outline realistic tiers so you can compare.",
+    "That’s completely fine—many clients reach out while still exploring options. Select “Not finalized yet” and we’ll outline realistic tiers so you can compare.",
   ],
   [
     "Is there any cost or obligation for the written proposal?",
@@ -126,50 +126,32 @@ const proposalFaqs = [
 export default function ContactPage() {
   return (
     <main>
-      {/* Hero + Quick Reassurance Strip */}
-      <div className="hero">
-        <div className="wrap py-12 lg:py-16">
-          <div className="max-w-3xl">
-            <div className="label">Get a proposal · Contact Bayshore</div>
-            <h1 className="mt-4 text-4xl sm:text-5xl xl:text-[54px] font-black tracking-tight leading-[1.12] text-slate-900">
-              Tell us what you’re building —{" "}
-              <span className="italic font-medium text-[#e54d09]">
-                get a written proposal in 1 business day.
-              </span>
-            </h1>
-            <p className="mt-4 max-w-2xl text-base sm:text-lg text-slate-600">
-              Answer a few simple questions about your goals, timeline and
-              services. A real strategist on our Tampa team reviews every brief
-              and sends a concrete scope, schedule and estimate—no pressure
-              sales calls required.
-            </p>
-          </div>
-
-          <div className="mt-9 grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {proposalHighlights.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-xs"
-              >
-                <strong className="text-3xl font-black text-[#e54d09]">
-                  <AnimatedCounter
-                    value={item.value}
-                    suffix={item.suffix}
-                    duration={900}
-                  />
-                </strong>
-                <div className="mt-1.5 font-extrabold text-sm text-slate-900">
-                  {item.label}
-                </div>
-                <p className="mt-0.5 text-xs text-slate-500">{item.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Main 2-Column Contact & Proposal Form */}
+      {/* Top Hero Contact Form + Right-Side 3-Step Guide */}
       <Contact />
+
+      {/* Reassurance Stats Strip */}
+      <section className="border-b border-slate-100 bg-white">
+        <div className="wrap py-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {proposalHighlights.map((item) => (
+            <div
+              key={item.label}
+              className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5"
+            >
+              <strong className="text-3xl font-black text-[#e54d09]">
+                <AnimatedCounter
+                  value={item.value}
+                  suffix={item.suffix}
+                  duration={900}
+                />
+              </strong>
+              <div className="mt-1.5 font-extrabold text-sm text-slate-900">
+                {item.label}
+              </div>
+              <p className="mt-0.5 text-xs text-slate-500">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Section 1: What's Included in Your Proposal */}
       <section className="band bg-white!">

@@ -1,39 +1,52 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import {
+  RiArrowDownSLine,
+  RiArrowLeftLine,
   RiArrowRightLine,
   RiCheckLine,
-  RiTimeLine,
   RiFileCopyLine,
-  RiMailLine,
-  RiMapPin2Line,
-  RiChat3Line,
-  RiPhoneLine,
-  RiSparkling2Line,
 } from "react-icons/ri";
-import { catalog } from "../Header/catalog";
-
-const serviceOptions = catalog.map((group) => group.title);
-
-const timelineOptions = [
-  "ASAP (2–4 weeks)",
-  "1–2 months",
-  "3+ months",
-  "Flexible / Not sure yet",
-] as const;
 
 const budgetOptions = [
-  "Under $3k",
-  "$3k – $8k",
-  "$8k – $15k",
-  "$15k+",
+  "Under $2,500",
+  "$2,500 – $5,000",
+  "$5,000 – $10,000",
+  "$10,000 – $25,000",
+  "$25,000+",
   "Not finalized yet",
 ] as const;
 
+const companySizeOptions = [
+  "1–10 employees",
+  "11–50 employees",
+  "51–200 employees",
+  "201–500 employees",
+  "500+ employees",
+] as const;
+
+const steps = [
+  {
+    number: "1",
+    title: "Contact Us",
+    body: "Fill out our brief contact form, and we'll be in touch with you soon to learn more about your business.",
+  },
+  {
+    number: "2",
+    title: "Launch Targeted Campaigns",
+    body: "Our digital marketing experts will work closely with you to implement data-driven strategies that drive business growth.",
+  },
+  {
+    number: "3",
+    title: "Achieve Lasting Growth",
+    body: "Solidify your digital presence, expand your brand reach and see outstanding results month-over-month.",
+  },
+] as const;
+
+const fieldClass =
+  "mt-0! w-full rounded-lg! border-slate-200! bg-white! px-3.5! py-3! text-sm! font-medium! text-slate-900 placeholder:text-slate-400 focus:border-primary! focus:outline-none focus:ring-2 focus:ring-orange-100 transition";
+
 export default function Contact() {
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
-  const [timeline, setTimeline] = useState<string>("");
-  const [budget, setBudget] = useState<string>("");
   const [brief, setBrief] = useState("");
   const [copied, setCopied] = useState(false);
   const websiteRef = useRef<HTMLInputElement>(null);
@@ -45,28 +58,26 @@ export default function Contact() {
     }
   }, []);
 
-  function toggleService(service: string) {
-    setBrief("");
-    setSelectedServices((prev) =>
-      prev.includes(service)
-        ? prev.filter((item) => item !== service)
-        : [...prev, service],
-    );
-  }
-
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
+    const firstName = String(formData.get("FirstName") ?? "").trim();
+    const lastName = String(formData.get("LastName") ?? "").trim();
+    const phone = String(formData.get("Phone") ?? "").trim();
+
     const lines = [
-      `Name: ${String(formData.get("Name") ?? "").trim()}`,
-      `Email: ${String(formData.get("Email") ?? "").trim()}`,
-      `Phone: ${String(formData.get("Phone") ?? "").trim() || "Not provided"}`,
+      `Name: ${firstName} ${lastName}`.trim(),
+      `Company/Organization: ${String(formData.get("Company") ?? "").trim()}`,
       `Website: ${String(formData.get("Website") ?? "").trim() || "Not provided"}`,
-      `Services: ${selectedServices.length ? selectedServices.join(", ") : "Not specified"}`,
-      `Target Timeline: ${timeline || "Not specified"}`,
-      `Estimated Budget: ${budget || "Not specified"}`,
-      `Project Message:\n${String(formData.get("Project") ?? "").trim()}`,
+      `Email: ${String(formData.get("Email") ?? "").trim()}`,
+      `Phone: ${phone || "Not provided"}`,
+      `Monthly Marketing Budget: ${String(formData.get("Budget") ?? "").trim()}`,
+      `Company Size: ${String(formData.get("CompanySize") ?? "").trim()}`,
+      `How they heard about Bayshore: ${String(formData.get("Source") ?? "").trim() || "Not provided"}`,
+      `Consent to notifications: ${formData.get("Consent") ? "Yes" : "No"}`,
+      `About their business:\n${String(formData.get("Business") ?? "").trim() || "Not provided"}`,
     ];
+
     setBrief(lines.join("\n"));
     setCopied(false);
   }
@@ -83,266 +94,186 @@ export default function Contact() {
   }
 
   return (
-    <section className="bg-[#f8fafc] py-12 lg:py-16 border-t border-slate-100">
-      <div className="wrap">
-        <div className="grid lg:grid-cols-12 gap-7 items-start">
-          {/* Left Column: Contact Info Cards */}
-          <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
-            {/* Direct Email Inquiry */}
-            <div className="rounded-3xl bg-white border border-slate-200/80 p-7 shadow-[0_8px_30px_rgb(15,23,42,0.04)]">
-              <div className="size-12 rounded-2xl bg-orange-50 text-primary grid place-items-center mb-5">
-                <RiMailLine size={20} />
-              </div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                Direct Email Inquiry
-              </p>
-              <a
-                href="mailto:info@bayshorecommunication.com"
-                className="mt-1.5 block text-lg sm:text-[19px] font-extrabold text-slate-900 hover:text-primary transition-colors break-all"
-              >
-                info@bayshorecommunication.com
-              </a>
-              <p className="mt-1.5 text-sm text-slate-500">
-                For proposals, RFPs &amp; direct quotes
-              </p>
-            </div>
+    <section className="relative overflow-hidden bg-[#19152b] text-white py-12 lg:py-18">
+      {/* Subtle organic brand-colored corner shapes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 -top-28 size-[420px] rounded-full bg-primary/15 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -bottom-36 size-[460px] rounded-full bg-primary/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 -bottom-24 size-72 rounded-full border border-primary/25 bg-primary/10"
+      />
 
-            {/* Phone & Direct Line */}
-            <div className="rounded-3xl bg-white border border-slate-200/80 p-7 shadow-[0_8px_30px_rgb(15,23,42,0.04)]">
-              <div className="size-12 rounded-2xl bg-emerald-50 text-emerald-600 grid place-items-center mb-5">
-                <RiPhoneLine size={20} />
-              </div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                Phone &amp; Direct Line
-              </p>
-              <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
-                <a
-                  href="tel:+15095921745"
-                  className="text-lg sm:text-[19px] font-extrabold text-slate-900 hover:text-emerald-700 transition-colors tabular-nums"
-                >
-                  +1 (509) 592-1745
-                </a>
-                <span aria-hidden="true" className="text-slate-200">
-                  |
-                </span>
-                <a
-                  href="tel:+15095921745"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 hover:bg-emerald-100 transition-colors"
-                >
-                  <RiChat3Line size={13} />
-                  Call Direct
-                </a>
-              </div>
-              <p className="mt-1.5 text-sm text-slate-500">
-                Available Mon–Fri, 9:00 AM – 6:00 PM (EST)
-              </p>
-            </div>
-
-            {/* Headquarter Office */}
-            <div className="rounded-3xl bg-white border border-slate-200/80 p-7 shadow-[0_8px_30px_rgb(15,23,42,0.04)]">
-              <div className="size-12 rounded-2xl bg-blue-50 text-blue-600 grid place-items-center mb-5">
-                <RiMapPin2Line size={20} />
-              </div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                Headquarter Office
-              </p>
-              <p className="mt-1.5 text-lg sm:text-[19px] font-extrabold text-slate-900 leading-snug">
-                1211 Tech Blvd, Suite 120
-              </p>
-              <p className="mt-1.5 text-sm text-slate-500">
-                Tampa, FL 33619, USA
-              </p>
-            </div>
-
-            {/* Guaranteed Response Dark Card */}
-            <div className="rounded-3xl bg-[#0b1222] p-6 sm:p-7 flex items-center gap-4 shadow-lg">
-              <div className="size-12 shrink-0 rounded-2xl bg-primary/15 text-primary grid place-items-center">
-                <RiTimeLine size={21} />
-              </div>
-              <div>
-                <h3 className="text-base font-extrabold text-white">
-                  Guaranteed Response
-                </h3>
-                <p className="mt-0.5 text-sm text-slate-300">
-                  Every brief is reviewed by our Tampa team within 1 business
-                  day — no automated bots.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Project Details Form Card */}
+      <div className="wrap relative z-10">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left Column: Crisp White Form Card */}
           <form
             onChange={() => setBrief("")}
             onSubmit={handleSubmit}
-            className="lg:col-span-7 rounded-3xl bg-white border border-slate-200/80 p-7 sm:p-10 shadow-[0_12px_40px_rgb(15,23,42,0.05)]"
+            className="lg:col-span-6 rounded-[28px] bg-white p-6 sm:p-9 text-slate-900 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] ring-1 ring-white/20"
           >
-            <div className="flex items-start justify-between gap-4 pb-6 mb-7 border-b border-slate-100">
-              <div>
-                <h2 className="m-0! text-2xl! sm:text-[28px]! font-extrabold tracking-tight text-slate-900">
-                  Send Project Details
-                </h2>
-                <p className="mt-1 text-sm text-slate-500">
-                  Takes ~3 minutes · Get a written scope, timeline &amp;
-                  estimate
-                </p>
-              </div>
-              <div className="size-11 shrink-0 rounded-2xl bg-orange-50 text-primary grid place-items-center">
-                <RiSparkling2Line size={20} />
-              </div>
-            </div>
+            <h1 className="text-3xl sm:text-[36px] font-black tracking-tight text-[#df4504] leading-tight">
+              Experience Real Results
+            </h1>
+            <p className="mt-1.5 mb-6 text-sm font-medium text-slate-700">
+              Partner with Bayshore Communication and scale your business.
+            </p>
 
-            <div className="space-y-6">
-              <div className="grid sm:grid-cols-2 gap-5">
-                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
-                  Your Name <span className="text-primary">*</span>
-                  <input
-                    name="Name"
-                    required
-                    autoComplete="name"
-                    placeholder="Full Name"
-                    className="mt-2! w-full rounded-xl! border-slate-200/70! bg-slate-50/90! px-4! py-3.5! text-sm! font-medium! text-slate-900 placeholder:text-slate-400 focus:border-primary! focus:bg-white! focus:outline-none focus:ring-2 focus:ring-orange-100 transition"
-                  />
-                </label>
-                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
-                  Email Address <span className="text-primary">*</span>
-                  <input
-                    name="Email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    placeholder="you@company.com"
-                    className="mt-2! w-full rounded-xl! border-slate-200/70! bg-slate-50/90! px-4! py-3.5! text-sm! font-medium! text-slate-900 placeholder:text-slate-400 focus:border-primary! focus:bg-white! focus:outline-none focus:ring-2 focus:ring-orange-100 transition"
-                  />
-                </label>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-5">
-                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
-                  Phone / Direct Number
-                  <input
-                    type="tel"
-                    name="Phone"
-                    autoComplete="tel"
-                    placeholder="+1 (509) 592-1745"
-                    className="mt-2! w-full rounded-xl! border-slate-200/70! bg-slate-50/90! px-4! py-3.5! text-sm! font-medium! text-slate-900 placeholder:text-slate-400 focus:border-primary! focus:bg-white! focus:outline-none focus:ring-2 focus:ring-orange-100 transition"
-                  />
-                </label>
-                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
-                  Current Website (Optional)
-                  <input
-                    ref={websiteRef}
-                    type="text"
-                    name="Website"
-                    placeholder="https://yourcompany.com"
-                    className="mt-2! w-full rounded-xl! border-slate-200/70! bg-slate-50/90! px-4! py-3.5! text-sm! font-medium! text-slate-900 placeholder:text-slate-400 focus:border-primary! focus:bg-white! focus:outline-none focus:ring-2 focus:ring-orange-100 transition"
-                  />
-                </label>
-              </div>
-
-              <fieldset>
-                <legend className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-3">
-                  Services You Need <span className="text-primary">*</span>
-                </legend>
-                <div className="flex flex-wrap gap-2.5">
-                  {serviceOptions.map((service) => {
-                    const active = selectedServices.includes(service);
-                    return (
-                      <button
-                        key={service}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => toggleService(service)}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs sm:text-[13px] font-bold transition cursor-pointer ${
-                          active
-                            ? "border-primary bg-orange-50 text-orange-800 shadow-xs"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-orange-300 hover:text-orange-800"
-                        }`}
-                      >
-                        {active && (
-                          <RiCheckLine size={14} className="text-primary" />
-                        )}
-                        {service}
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              <fieldset>
-                <legend className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-3">
-                  Target Timeline
-                </legend>
-                <div className="flex flex-wrap gap-2">
-                  {timelineOptions.map((option) => {
-                    const active = timeline === option;
-                    return (
-                      <button
-                        key={option}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => {
-                          setBrief("");
-                          setTimeline(active ? "" : option);
-                        }}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
-                          active
-                            ? "border-slate-900 bg-slate-900 text-white"
-                            : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-400"
-                        }`}
-                      >
-                        {option}
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              <fieldset>
-                <legend className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-3">
-                  Estimated Budget
-                </legend>
-                <div className="flex flex-wrap gap-2">
-                  {budgetOptions.map((option) => {
-                    const active = budget === option;
-                    return (
-                      <button
-                        key={option}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => {
-                          setBrief("");
-                          setBudget(active ? "" : option);
-                        }}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
-                          active
-                            ? "border-slate-900 bg-slate-900 text-white"
-                            : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-400"
-                        }`}
-                      >
-                        {option}
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
-                Project Message <span className="text-primary">*</span>
-                <textarea
-                  name="Project"
-                  rows={5}
+            <div className="space-y-3.5">
+              {/* Row 1: First & Last Name */}
+              <div className="grid sm:grid-cols-2 gap-3.5">
+                <input
+                  name="FirstName"
                   required
-                  placeholder="Tell us about your project requirements, goals, or current website issues..."
-                  className="mt-2! w-full rounded-xl! border-slate-200/70! bg-slate-50/90! px-4! py-3.5! text-sm! font-medium! text-slate-900 placeholder:text-slate-400 focus:border-primary! focus:bg-white! focus:outline-none focus:ring-2 focus:ring-orange-100 transition resize-y"
+                  autoComplete="given-name"
+                  aria-label="First Name"
+                  placeholder="First Name*"
+                  className={fieldClass}
                 />
+                <input
+                  name="LastName"
+                  required
+                  autoComplete="family-name"
+                  aria-label="Last Name"
+                  placeholder="Last Name*"
+                  className={fieldClass}
+                />
+              </div>
+
+              {/* Row 2: Company & Website */}
+              <div className="grid sm:grid-cols-2 gap-3.5">
+                <input
+                  name="Company"
+                  required
+                  autoComplete="organization"
+                  aria-label="Company or Organization"
+                  placeholder="Company/Organization*"
+                  className={fieldClass}
+                />
+                <input
+                  ref={websiteRef}
+                  name="Website"
+                  type="text"
+                  aria-label="Website"
+                  placeholder="Website"
+                  className={fieldClass}
+                />
+              </div>
+
+              {/* Row 3: Email & Phone with country code */}
+              <div className="grid sm:grid-cols-2 gap-3.5">
+                <input
+                  name="Email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  aria-label="Email Address"
+                  placeholder="Email Address*"
+                  className={fieldClass}
+                />
+                <input
+                  name="Phone"
+                  type="tel"
+                  autoComplete="tel"
+                  aria-label="Phone Number"
+                  placeholder="Phone Number"
+                  className={fieldClass}
+                />
+              </div>
+
+              {/* Row 4: Monthly Marketing Budget & Company Size */}
+              <div className="grid sm:grid-cols-2 gap-3.5">
+                <div className="relative">
+                  <select
+                    name="Budget"
+                    required
+                    defaultValue=""
+                    aria-label="Monthly Marketing Budget"
+                    className="w-full appearance-none rounded-lg border border-slate-200 bg-white pl-3.5 pr-9 py-3 text-sm font-medium text-slate-700 focus:border-primary focus:outline-none focus:ring-2 focus:ring-orange-100 transition cursor-pointer"
+                  >
+                    <option value="" disabled>
+                      Monthly Marketing Budget*
+                    </option>
+                    {budgetOptions.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                  <RiArrowDownSLine
+                    size={17}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                  />
+                </div>
+
+                <div className="relative">
+                  <select
+                    name="CompanySize"
+                    required
+                    defaultValue=""
+                    aria-label="Company Size"
+                    className="w-full appearance-none rounded-lg border border-slate-200 bg-white pl-3.5 pr-9 py-3 text-sm font-medium text-slate-700 focus:border-primary focus:outline-none focus:ring-2 focus:ring-orange-100 transition cursor-pointer"
+                  >
+                    <option value="" disabled>
+                      Company Size*
+                    </option>
+                    {companySizeOptions.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                  <RiArrowDownSLine
+                    size={17}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                  />
+                </div>
+              </div>
+
+              {/* Row 5: How did you hear about Bayshore? */}
+              <input
+                name="Source"
+                type="text"
+                aria-label="How did you hear about Bayshore?"
+                placeholder="How did you hear about Bayshore?"
+                className={fieldClass}
+              />
+
+              {/* Row 6: Tell us about your business */}
+              <textarea
+                name="Business"
+                rows={3}
+                aria-label="Tell us about your business"
+                placeholder="Tell us about your business"
+                className={`${fieldClass} resize-y`}
+              />
+
+              {/* Row 7: Consent Checkbox */}
+              <label className="flex items-start gap-2.5 pt-1 text-xs font-medium text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  name="Consent"
+                  value="Yes"
+                  className="mt-0.5! size-4! shrink-0 rounded border-slate-300 accent-[#df4504] cursor-pointer"
+                />
+                <span>
+                  I consent to receive notifications and promotional messages
+                </span>
               </label>
 
+              {/* Submit / Ready Brief */}
               {brief ? (
-                <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-5 space-y-4">
+                <div className="mt-3 rounded-2xl border border-orange-200 bg-orange-50/70 p-4 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-extrabold text-slate-900">
-                      Your project brief is ready
+                      Your proposal brief is ready
                     </p>
                     <button
                       type="button"
@@ -358,39 +289,119 @@ export default function Contact() {
                     </button>
                   </div>
                   <textarea
-                    aria-label="Project brief"
+                    aria-label="Proposal brief"
                     readOnly
-                    rows={6}
+                    rows={5}
                     onFocus={(e) => e.target.select()}
                     value={brief}
-                    className="mt-0! w-full rounded-xl! border-orange-200! bg-white! px-3.5! py-3! text-xs! font-mono text-slate-700"
+                    className="mt-0! w-full rounded-xl! border-orange-200! bg-white! px-3! py-2.5! text-xs! font-mono text-slate-700"
                   />
                   <a
                     href={
-                      "mailto:info@bayshorecommunication.com?subject=Project%20Proposal%20Inquiry&body=" +
+                      "mailto:info@bayshorecommunication.com?subject=Free%20Proposal%20Request&body=" +
                       encodeURIComponent(brief)
                     }
-                    className="w-full rounded-xl bg-[#df4504] py-4 px-6 text-white font-extrabold text-sm uppercase tracking-wider ring-1 ring-inset ring-white/25 shadow-[0_0_22px_rgba(254,96,26,0.5),0_12px_28px_-6px_rgba(254,96,26,0.65)] hover:-translate-y-0.5 hover:bg-[#eb4e09] hover:shadow-[0_0_34px_rgba(254,96,26,0.82),0_16px_34px_-6px_rgba(254,96,26,0.75)] transition-all duration-300 flex items-center justify-center gap-2"
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#df4504] py-3.5 px-6 text-sm font-extrabold uppercase tracking-wider text-white ring-1 ring-inset ring-white/25 shadow-[0_0_24px_rgba(254,96,26,0.52),0_10px_24px_-6px_rgba(254,96,26,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eb4e09] hover:shadow-[0_0_34px_rgba(254,96,26,0.85)]"
                   >
                     Open in Email App <RiArrowRightLine size={17} />
                   </a>
                 </div>
               ) : (
-                <div>
+                <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-[#df4504] py-4 px-6 text-white font-extrabold text-sm uppercase tracking-wider ring-1 ring-inset ring-white/25 shadow-[0_0_22px_rgba(254,96,26,0.5),0_12px_28px_-6px_rgba(254,96,26,0.65)] hover:-translate-y-0.5 hover:bg-[#eb4e09] hover:shadow-[0_0_34px_rgba(254,96,26,0.82),0_16px_34px_-6px_rgba(254,96,26,0.75)] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#df4504] py-4 px-6 text-sm font-extrabold uppercase tracking-wider text-white ring-1 ring-inset ring-white/25 shadow-[0_0_24px_rgba(254,96,26,0.52),0_10px_24px_-6px_rgba(254,96,26,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eb4e09] hover:shadow-[0_0_34px_rgba(254,96,26,0.85)] cursor-pointer"
                   >
-                    Submit Project Details <RiArrowRightLine size={17} />
+                    Send My Free Proposal
                   </button>
-                  <p className="mt-3 text-center text-xs text-slate-400">
-                    We respect your privacy. No spam &amp; 0% obligation
-                    guaranteed.
+                  <p className="mt-4 text-center text-xs sm:text-sm font-medium text-slate-700">
+                    In a hurry? Give us a call now at{" "}
+                    <a
+                      href="tel:+15095921745"
+                      className="font-extrabold text-[#df4504] underline hover:text-orange-700 tabular-nums"
+                    >
+                      +1 (509) 592-1745
+                    </a>
                   </p>
                 </div>
               )}
             </div>
           </form>
+
+          {/* Right Column: Exact Same-to-Same 3-Step Guide & Office Details */}
+          <div className="lg:col-span-6 lg:pl-4">
+            <div className="flex items-start gap-4">
+              <span
+                aria-hidden="true"
+                className="mt-1 grid size-10 shrink-0 place-items-center rounded-full bg-white text-[#19152b] shadow-md"
+              >
+                <RiArrowLeftLine size={20} />
+              </span>
+              <div>
+                <h2 className="my-0! text-3xl! sm:text-[38px]! font-extrabold tracking-tight text-white leading-[1.15]">
+                  Ready to Dominate Your Market?
+                </h2>
+                <p className="mt-2 text-sm sm:text-base text-slate-300">
+                  Jumpstart your digital marketing success in 3 easy steps:
+                </p>
+              </div>
+            </div>
+
+            {/* Vertical Connected 3 Steps */}
+            <ol className="relative mt-9 space-y-8">
+              <span
+                aria-hidden="true"
+                className="absolute left-4.5 top-5 bottom-12 w-px bg-white/20"
+              />
+              {steps.map((step) => (
+                <li
+                  key={step.number}
+                  className="relative flex items-start gap-5"
+                >
+                  <span className="relative z-10 grid size-9 shrink-0 place-items-center rounded-full border border-primary/50 bg-primary/25 font-extrabold text-sm text-white shadow-[0_0_16px_rgba(254,96,26,0.35)]">
+                    {step.number}
+                  </span>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1.5 max-w-md text-sm sm:text-[15px] leading-relaxed text-slate-200">
+                      {step.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            {/* Bottom Divider + Tampa HQ & Office Hours */}
+            <div className="mt-10 pt-7 border-t border-white/15 grid sm:grid-cols-2 gap-6 text-sm">
+              <div>
+                <div className="font-extrabold text-white">Headquarters:</div>
+                <address className="mt-1.5 not-italic text-slate-300 leading-6">
+                  1211 Tech Blvd
+                  <br />
+                  Suite 120
+                  <br />
+                  Tampa, FL 33619
+                </address>
+              </div>
+              <div>
+                <div className="font-extrabold text-white">Office Hours:</div>
+                <p className="mt-1 text-slate-300">
+                  Mon–Fri, 9:00 AM – 6:00 PM EST
+                </p>
+                <div className="mt-3.5 font-extrabold text-white">
+                  Main Phone:
+                </div>
+                <a
+                  href="tel:+15095921745"
+                  className="mt-1 inline-block font-extrabold text-orange-400 underline hover:text-orange-300 tabular-nums"
+                >
+                  +1 (509) 592-1745
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

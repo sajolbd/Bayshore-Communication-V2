@@ -4,7 +4,7 @@ import Services from "@/components/Services";
 export const metadata: Metadata = {
   title: "Services | Bayshore Communication",
   description:
-    "Explore Bayshore Communication’s SEO, AI search optimization, website design, custom software, mobile app and digital marketing services.",
+    "Explore Bayshore Communication’s Search Engine Optimization, AI search optimization, website design, custom software, mobile app and digital marketing services.",
 };
 
 export default function ServicesPage() {
@@ -17,9 +17,9 @@ export default function ServicesPage() {
             Design, engineering and growth under one roof.
           </h1>
           <p className="mt-4 max-w-2xl text-base sm:text-lg text-slate-600">
-            From technical SEO and AI search visibility to custom web apps and
-            conversion-focused websites—choose the capabilities that fit your
-            stage.
+            From Search Engine Optimization and AI search visibility to custom
+            web apps and conversion-focused websites—choose the capabilities
+            that fit your stage.
           </p>
         </div>
       </div>

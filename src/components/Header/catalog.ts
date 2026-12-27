@@ -1,6 +1,6 @@
 export const catalog = [
   {
-    title: "SEO & AI Search",
+    title: "Search Engine Optimization",
     slug: "seo-services",
     summary:
       "Technical foundations, on-page structure and content strategies that turn search visibility into qualified enquiries.",

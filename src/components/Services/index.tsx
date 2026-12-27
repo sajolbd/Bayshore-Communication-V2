@@ -3,7 +3,6 @@ import { RiArrowRightUpLine } from "react-icons/ri";
 import { catalog } from "../Header/catalog";
 import { serviceIcons } from "../Header/serviceIcons";
 import { CtaBanner, Steps } from "../Shared";
-import AnimatedCounter from "../Shared/AnimatedCounter";
 
 export default function Services() {
   return (
@@ -53,26 +52,8 @@ export default function Services() {
                     className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-linear-to-r from-primary via-orange-400 to-amber-300 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   />
 
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="grid size-13 shrink-0 place-items-center rounded-2xl border border-orange-100 bg-orange-50 text-orange-700 transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white group-hover:shadow-md group-hover:shadow-orange-500/25">
-                      <Icon size={24} />
-                    </div>
-                    <div className="flex items-center gap-2 pt-1">
-                      <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-slate-600 transition-colors group-hover:border-orange-200 group-hover:bg-orange-50 group-hover:text-orange-800">
-                        <AnimatedCounter
-                          value={items.length}
-                          suffix=" services"
-                          duration={850}
-                        />
-                      </span>
-                      <span className="font-mono text-xs font-bold text-slate-400 transition-colors group-hover:text-orange-700">
-                        <AnimatedCounter
-                          value={i + 1}
-                          padZero={2}
-                          duration={700}
-                        />
-                      </span>
-                    </div>
+                  <div className="grid size-13 shrink-0 place-items-center rounded-2xl border border-orange-100 bg-orange-50 text-orange-700 transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white group-hover:shadow-md group-hover:shadow-orange-500/25">
+                    <Icon size={24} />
                   </div>
 
                   <h3 className="mt-6 text-xl sm:text-[22px] font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-orange-800">

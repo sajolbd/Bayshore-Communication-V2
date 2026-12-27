@@ -28,6 +28,7 @@ const links: readonly NavItem[] = [
     ],
   },
   { label: "Why Us", href: "/why-us" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 

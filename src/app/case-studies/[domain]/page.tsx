@@ -16,6 +16,7 @@ import {
 } from "react-icons/ri";
 import { notFound } from "next/navigation";
 import { CtaBanner } from "@/components/Shared";
+import Reveal from "@/components/Shared/Reveal";
 import { projects } from "@/components/Work/projects";
 import { studies } from "../studies";
 import StepOutline from "./StepOutline";
@@ -67,58 +68,62 @@ export default async function CaseStudy({ params }: Props) {
         {/* Hero */}
         <div className="hero">
           <div className="wrap py-10 lg:py-16 grid gap-10 lg:grid-cols-2 items-center">
-            <div>
-              <Link
-                href="/case-studies"
-                className="inline-flex items-center gap-2 text-sm font-bold mb-8 text-slate-700 hover:text-orange-800 transition-colors"
-              >
-                <RiArrowLeftLine size={16} />
-                All case studies
-              </Link>
-              <div className="label">{project.category} · Case study</div>
-              <h1 className="my-4 text-4xl sm:text-5xl xl:text-6xl tracking-tight font-black text-slate-900">
-                {project.name}
-              </h1>
-              <p className="text-xl sm:text-2xl font-bold text-slate-800 mb-4 leading-snug">
-                {study.headline}
-              </p>
-              <p className="text-base sm:text-lg text-slate-600 mb-7 max-w-xl">
-                {study.summary}
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={"https://www." + project.domain + ".com"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn dark-btn"
+            <Reveal direction="left">
+              <div>
+                <Link
+                  href="/case-studies"
+                  className="inline-flex items-center gap-2 text-sm font-bold mb-8 text-slate-700 hover:text-orange-800 transition-colors"
                 >
-                  Visit live site <RiArrowRightUpLine size={18} />
-                </a>
-                <Link href="/contact" className="btn">
-                  Start a similar project <RiArrowRightLine size={18} />
+                  <RiArrowLeftLine size={16} />
+                  All case studies
                 </Link>
+                <div className="label">{project.category} · Case study</div>
+                <h1 className="my-4 text-4xl sm:text-5xl xl:text-6xl tracking-tight font-black text-slate-900">
+                  {project.name}
+                </h1>
+                <p className="text-xl sm:text-2xl font-bold text-slate-800 mb-4 leading-snug">
+                  {study.headline}
+                </p>
+                <p className="text-base sm:text-lg text-slate-600 mb-7 max-w-xl">
+                  {study.summary}
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={"https://www." + project.domain + ".com"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn dark-btn"
+                  >
+                    Visit live site <RiArrowRightUpLine size={18} />
+                  </a>
+                  <Link href="/contact" className="btn">
+                    Start a similar project <RiArrowRightLine size={18} />
+                  </Link>
+                </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-              <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-50 border-b border-slate-200">
-                <span className="size-2.5 rounded-full bg-slate-300" />
-                <span className="size-2.5 rounded-full bg-slate-300" />
-                <span className="size-2.5 rounded-full bg-slate-300" />
-                <span className="ml-2 text-xs font-mono text-slate-500 truncate">
-                  www.{project.domain}.com
-                </span>
+            <Reveal direction="right" delay={120}>
+              <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
+                <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-50 border-b border-slate-200">
+                  <span className="size-2.5 rounded-full bg-slate-300" />
+                  <span className="size-2.5 rounded-full bg-slate-300" />
+                  <span className="size-2.5 rounded-full bg-slate-300" />
+                  <span className="ml-2 text-xs font-mono text-slate-500 truncate">
+                    www.{project.domain}.com
+                  </span>
+                </div>
+                <Image
+                  src={"/projects/" + project.domain + ".webp"}
+                  alt={project.name + " homepage"}
+                  width={1088}
+                  height={680}
+                  unoptimized
+                  loading="eager"
+                  className="w-full block"
+                />
               </div>
-              <Image
-                src={"/projects/" + project.domain + ".webp"}
-                alt={project.name + " homepage"}
-                width={1088}
-                height={680}
-                unoptimized
-                loading="eager"
-                className="w-full block"
-              />
-            </div>
+            </Reveal>
           </div>
         </div>
 
@@ -215,56 +220,62 @@ export default async function CaseStudy({ params }: Props) {
                 const stepNumber = String(i + 1).padStart(2, "0");
 
                 return (
-                  <section
+                  <Reveal
                     key={step.id}
-                    data-step={step.id}
-                    className="card p-6 sm:p-8 scroll-mt-28"
+                    direction={i % 2 === 0 ? "left" : "right"}
+                    delay={60}
                   >
-                    <div className="flex items-center justify-between gap-4">
-                      <div className="flex items-center gap-3">
-                        <span className="inline-flex items-center justify-center rounded-lg bg-slate-900 px-2.5 py-1 font-mono text-xs font-bold tracking-wider text-white">
-                          STEP {stepNumber}
-                        </span>
-                        <small>{step.phase}</small>
+                    <section
+                      data-step={step.id}
+                      className="card p-6 sm:p-8 scroll-mt-28"
+                    >
+                      <div className="flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          <span className="inline-flex items-center justify-center rounded-lg bg-slate-900 px-2.5 py-1 font-mono text-xs font-bold tracking-wider text-white">
+                            STEP {stepNumber}
+                          </span>
+                          <small>{step.phase}</small>
+                        </div>
+                        <Icon className="icon shrink-0" />
                       </div>
-                      <Icon className="icon shrink-0" />
-                    </div>
 
-                    <h3 className="text-2xl! sm:text-[26px]! leading-snug text-slate-900">
-                      {step.title}
-                    </h3>
-                    <p className="text-base sm:text-[17px] leading-relaxed text-slate-600">
-                      {step.body}
-                    </p>
-
-                    <div className="mt-1 rounded-xl bg-slate-50 border border-slate-100 p-4 sm:p-5">
-                      <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-3">
-                        Key takeaways
+                      <h3 className="text-2xl! sm:text-[26px]! leading-snug text-slate-900">
+                        {step.title}
+                      </h3>
+                      <p className="text-base sm:text-[17px] leading-relaxed text-slate-600">
+                        {step.body}
                       </p>
-                      <ul className="space-y-2.5">
-                        {step.points.map((point) => (
-                          <li
-                            key={point}
-                            className="flex items-start gap-2.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed"
-                          >
-                            <RiCheckLine
-                              size={17}
-                              className="text-orange-700 shrink-0 mt-1"
-                            />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </section>
+
+                      <div className="mt-1 rounded-xl bg-slate-50 border border-slate-100 p-4 sm:p-5">
+                        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-3">
+                          Key takeaways
+                        </p>
+                        <ul className="space-y-2.5">
+                          {step.points.map((point) => (
+                            <li
+                              key={point}
+                              className="flex items-start gap-2.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed"
+                            >
+                              <RiCheckLine
+                                size={17}
+                                className="text-orange-700 shrink-0 mt-1"
+                              />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </section>
+                  </Reveal>
                 );
               })}
 
               {/* Step 05: Measurement */}
-              <section
-                data-step="measure"
-                className="rounded-2xl border border-orange-200 border-l-4 border-l-primary bg-orange-50/70 p-6 sm:p-8 shadow-sm scroll-mt-28 flex flex-col gap-4"
-              >
+              <Reveal direction="right" delay={80}>
+                <section
+                  data-step="measure"
+                  className="rounded-2xl border border-orange-200 border-l-4 border-l-primary bg-orange-50/70 p-6 sm:p-8 shadow-sm scroll-mt-28 flex flex-col gap-4"
+                >
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <span className="inline-flex items-center justify-center rounded-lg bg-primary px-2.5 py-1 font-mono text-xs font-bold tracking-wider text-slate-950">
@@ -304,6 +315,7 @@ export default async function CaseStudy({ params }: Props) {
                   </ul>
                 </div>
               </section>
+              </Reveal>
             </div>
           </div>
         </div>

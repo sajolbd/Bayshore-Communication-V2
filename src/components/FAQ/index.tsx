@@ -1,6 +1,7 @@
 import { RiAddLine } from "react-icons/ri";
 import { CtaBanner, Section } from "../Shared";
 import AnimatedCounter from "../Shared/AnimatedCounter";
+import Reveal from "../Shared/Reveal";
 const questions = [
   [
     "Should I choose WordPress or a custom website?",
@@ -51,28 +52,33 @@ export default function FAQ() {
     >
       <div className="mx-auto max-w-5xl space-y-3">
         {questions.map(([q, a], i) => (
-          <details
+          <Reveal
             key={q}
-            name="faq"
-            className="group border border-slate-200 bg-white rounded-xl p-5 open:border-orange-300"
+            direction={i % 2 === 0 ? "left" : "right"}
+            delay={(i % 4) * 50}
           >
-            <summary className="flex items-center gap-3 cursor-pointer font-extrabold sm:text-lg list-none">
-              <span className="text-sm text-orange-700 font-mono">
-                <AnimatedCounter
-                  value={i + 1}
-                  prefix="#"
-                  padZero={2}
-                  duration={700}
+            <details
+              name="faq"
+              className="group border border-slate-200 bg-white rounded-xl p-5 open:border-orange-300"
+            >
+              <summary className="flex items-center gap-3 cursor-pointer font-extrabold sm:text-lg list-none">
+                <span className="text-sm text-orange-700 font-mono">
+                  <AnimatedCounter
+                    value={i + 1}
+                    prefix="#"
+                    padZero={2}
+                    duration={700}
+                  />
+                </span>
+                {q}
+                <RiAddLine
+                  className="ml-auto shrink-0 text-primary transition-transform duration-200 group-open:rotate-45"
+                  size={21}
                 />
-              </span>
-              {q}
-              <RiAddLine
-                className="ml-auto shrink-0 text-primary transition-transform duration-200 group-open:rotate-45"
-                size={21}
-              />
-            </summary>
-            <p className="mt-4 sm:pl-10">{a}</p>
-          </details>
+              </summary>
+              <p className="mt-4 sm:pl-10">{a}</p>
+            </details>
+          </Reveal>
         ))}
         <CtaBanner
           className="mt-10"

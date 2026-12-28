@@ -11,6 +11,7 @@ import {
 } from "react-icons/ri";
 import Contact from "@/components/Contact";
 import AnimatedCounter from "@/components/Shared/AnimatedCounter";
+import Reveal from "@/components/Shared/Reveal";
 import { CtaBanner } from "@/components/Shared";
 
 export const metadata: Metadata = {
@@ -132,23 +133,27 @@ export default function ContactPage() {
       {/* Reassurance Stats Strip */}
       <section className="border-b border-slate-100 bg-white">
         <div className="wrap py-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {proposalHighlights.map((item) => (
-            <div
+          {proposalHighlights.map((item, i) => (
+            <Reveal
               key={item.label}
-              className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5"
+              direction={i % 2 === 0 ? "left" : "right"}
+              delay={i * 80}
+              className="h-full"
             >
-              <strong className="text-3xl font-black text-[#e54d09]">
-                <AnimatedCounter
-                  value={item.value}
-                  suffix={item.suffix}
-                  duration={900}
-                />
-              </strong>
-              <div className="mt-1.5 font-extrabold text-sm text-slate-900">
-                {item.label}
+              <div className="h-full rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5">
+                <strong className="text-3xl font-black text-[#e54d09]">
+                  <AnimatedCounter
+                    value={item.value}
+                    suffix={item.suffix}
+                    duration={900}
+                  />
+                </strong>
+                <div className="mt-1.5 font-extrabold text-sm text-slate-900">
+                  {item.label}
+                </div>
+                <p className="mt-0.5 text-xs text-slate-500">{item.detail}</p>
               </div>
-              <p className="mt-0.5 text-xs text-slate-500">{item.detail}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -157,53 +162,59 @@ export default function ContactPage() {
       <section className="band bg-white!">
         <div className="wrap">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
-            <div>
+            <Reveal direction="left">
               <div className="label">What’s included</div>
               <h2 className="mb-0!">
                 A concrete plan — not a napkin estimate.
               </h2>
-            </div>
-            <p className="max-w-md text-slate-600 lg:text-right">
-              Every proposal is written specifically for your project so you
-              know what gets built, when it ships and what it costs.
-            </p>
+            </Reveal>
+            <Reveal direction="right" delay={100}>
+              <p className="max-w-md text-slate-600 lg:text-right">
+                Every proposal is written specifically for your project so you
+                know what gets built, when it ships and what it costs.
+              </p>
+            </Reveal>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
             {includedItems.map(({ Icon, title, body, points }, i) => (
-              <article
+              <Reveal
                 key={title}
-                className="card p-7 hover:border-orange-300 hover:shadow-md transition-all"
+                direction={i % 2 === 0 ? "left" : "right"}
+                delay={i * 100}
+                className="h-full"
               >
-                <div className="flex items-center justify-between">
-                  <div className="grid size-12 place-items-center rounded-2xl bg-orange-50 text-orange-700 border border-orange-100">
-                    <Icon size={23} />
-                  </div>
-                  <span className="font-mono text-xs font-bold text-slate-400">
-                    <AnimatedCounter
-                      value={i + 1}
-                      padZero={2}
-                      duration={700}
-                    />
-                  </span>
-                </div>
-                <h3 className="text-xl! sm:text-2xl! mt-1">{title}</h3>
-                <p className="text-sm sm:text-[15px]">{body}</p>
-                <ul className="mt-auto pt-4 border-t border-slate-100 space-y-2">
-                  {points.map((pt) => (
-                    <li
-                      key={pt}
-                      className="flex items-start gap-2 text-sm text-slate-700 font-semibold"
-                    >
-                      <RiCheckDoubleLine
-                        size={17}
-                        className="text-orange-700 shrink-0 mt-0.5"
+                <article className="card h-full p-7 hover:border-orange-300 hover:shadow-md transition-all">
+                  <div className="flex items-center justify-between">
+                    <div className="grid size-12 place-items-center rounded-2xl bg-orange-50 text-orange-700 border border-orange-100">
+                      <Icon size={23} />
+                    </div>
+                    <span className="font-mono text-xs font-bold text-slate-400">
+                      <AnimatedCounter
+                        value={i + 1}
+                        padZero={2}
+                        duration={700}
                       />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                    </span>
+                  </div>
+                  <h3 className="text-xl! sm:text-2xl! mt-1">{title}</h3>
+                  <p className="text-sm sm:text-[15px]">{body}</p>
+                  <ul className="mt-auto pt-4 border-t border-slate-100 space-y-2">
+                    {points.map((pt) => (
+                      <li
+                        key={pt}
+                        className="flex items-start gap-2 text-sm text-slate-700 font-semibold"
+                      >
+                        <RiCheckDoubleLine
+                          size={17}
+                          className="text-orange-700 shrink-0 mt-0.5"
+                        />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -212,7 +223,7 @@ export default function ContactPage() {
       {/* Section 2: What Happens Next */}
       <section className="band">
         <div className="wrap">
-          <div className="max-w-2xl mb-10">
+          <Reveal direction="left" className="max-w-2xl mb-10">
             <div className="label">What happens next</div>
             <h2 className="mb-3!">
               From your brief to a clear proposal in 3 simple steps.
@@ -221,30 +232,37 @@ export default function ContactPage() {
               No automated bots or endless back-and-forth—just a clear, human
               review from our Tampa team.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid md:grid-cols-3 gap-6">
             {nextSteps.map(({ Icon, stage, timing, body }, i) => (
-              <article key={stage} className="card p-7">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="grid size-12 place-items-center rounded-2xl bg-orange-50 text-orange-700 border border-orange-100">
-                    <Icon size={22} />
+              <Reveal
+                key={stage}
+                direction={i % 2 === 0 ? "left" : "right"}
+                delay={i * 100}
+                className="h-full"
+              >
+                <article className="card h-full p-7">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="grid size-12 place-items-center rounded-2xl bg-orange-50 text-orange-700 border border-orange-100">
+                      <Icon size={22} />
+                    </div>
+                    <small>
+                      Step{" "}
+                      <AnimatedCounter
+                        value={i + 1}
+                        padZero={2}
+                        duration={700}
+                      />
+                    </small>
                   </div>
-                  <small>
-                    Step{" "}
-                    <AnimatedCounter
-                      value={i + 1}
-                      padZero={2}
-                      duration={700}
-                    />
-                  </small>
-                </div>
-                <h3 className="text-xl! mt-1">{stage}</h3>
-                <p className="text-sm sm:text-[15px]">{body}</p>
-                <div className="mt-auto pt-4 border-t border-slate-100 font-mono text-xs font-bold uppercase tracking-wider text-orange-800">
-                  {timing}
-                </div>
-              </article>
+                  <h3 className="text-xl! mt-1">{stage}</h3>
+                  <p className="text-sm sm:text-[15px]">{body}</p>
+                  <div className="mt-auto pt-4 border-t border-slate-100 font-mono text-xs font-bold uppercase tracking-wider text-orange-800">
+                    {timing}
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -253,35 +271,40 @@ export default function ContactPage() {
       {/* Section 3: Proposal FAQs + Bottom CTA */}
       <section className="band bg-white!">
         <div className="wrap">
-          <div className="max-w-2xl mb-8">
+          <Reveal direction="left" className="max-w-2xl mb-8">
             <div className="label">Proposal questions</div>
             <h2 className="mb-0!">Common questions before you submit.</h2>
-          </div>
+          </Reveal>
 
           <div className="max-w-4xl space-y-3">
             {proposalFaqs.map(([q, a], i) => (
-              <details
+              <Reveal
                 key={q}
-                name="proposal-faq"
-                className="group border border-slate-200 bg-white rounded-xl p-5 open:border-orange-300"
+                direction={i % 2 === 0 ? "left" : "right"}
+                delay={i * 60}
               >
-                <summary className="flex items-center gap-3 cursor-pointer font-extrabold sm:text-lg list-none">
-                  <span className="text-sm text-orange-700 font-mono">
-                    <AnimatedCounter
-                      value={i + 1}
-                      prefix="#"
-                      padZero={2}
-                      duration={700}
+                <details
+                  name="proposal-faq"
+                  className="group border border-slate-200 bg-white rounded-xl p-5 open:border-orange-300"
+                >
+                  <summary className="flex items-center gap-3 cursor-pointer font-extrabold sm:text-lg list-none">
+                    <span className="text-sm text-orange-700 font-mono">
+                      <AnimatedCounter
+                        value={i + 1}
+                        prefix="#"
+                        padZero={2}
+                        duration={700}
+                      />
+                    </span>
+                    {q}
+                    <RiAddLine
+                      className="ml-auto shrink-0 text-primary transition-transform duration-200 group-open:rotate-45"
+                      size={21}
                     />
-                  </span>
-                  {q}
-                  <RiAddLine
-                    className="ml-auto shrink-0 text-primary transition-transform duration-200 group-open:rotate-45"
-                    size={21}
-                  />
-                </summary>
-                <p className="mt-4 sm:pl-10">{a}</p>
-              </details>
+                  </summary>
+                  <p className="mt-4 sm:pl-10">{a}</p>
+                </details>
+              </Reveal>
             ))}
           </div>
 

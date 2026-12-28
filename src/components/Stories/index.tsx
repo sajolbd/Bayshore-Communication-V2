@@ -6,6 +6,7 @@ import {
   RiBookOpenLine,
 } from "react-icons/ri";
 import { Section } from "../Shared";
+import Reveal from "../Shared/Reveal";
 const stories = [
   [
     "Trip Law",
@@ -55,25 +56,29 @@ export default function Stories() {
           const [client, industry, q, body] =
             stories[(start + i) % stories.length];
           return (
-            <article
+            <Reveal
+              key={client}
+              direction={i % 2 === 0 ? "left" : "right"}
+              delay={i * 90}
               className={
-                "card " +
+                "h-full " +
                 (i === 2
-                  ? "hidden! lg:flex!"
+                  ? "hidden lg:block"
                   : i === 1
-                    ? "hidden! md:flex!"
+                    ? "hidden md:block"
                     : "")
               }
-              key={client}
             >
-              <RiBookOpenLine className="text-primary" size={24} />
-              <h3 className="text-xl!">{q}</h3>
-              <p>{body}</p>
-              <div className="mt-auto border-t border-slate-100 pt-4">
-                <b>{client}</b>
-                <p className="text-sm">{industry}</p>
-              </div>
-            </article>
+              <article className="card h-full">
+                <RiBookOpenLine className="text-primary" size={24} />
+                <h3 className="text-xl!">{q}</h3>
+                <p>{body}</p>
+                <div className="mt-auto border-t border-slate-100 pt-4">
+                  <b>{client}</b>
+                  <p className="text-sm">{industry}</p>
+                </div>
+              </article>
+            </Reveal>
           );
         })}
       </div>

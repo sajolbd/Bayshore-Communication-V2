@@ -3,6 +3,7 @@ import Link from "next/link";
 import { RiArrowRightLine, RiBookOpenLine, RiTimeLine } from "react-icons/ri";
 import { CtaBanner } from "@/components/Shared";
 import AnimatedCounter from "@/components/Shared/AnimatedCounter";
+import Reveal from "@/components/Shared/Reveal";
 import { posts } from "./posts";
 
 export const metadata: Metadata = {
@@ -31,7 +32,8 @@ export default function BlogPage() {
 
       <section className="wrap py-12 lg:py-16 space-y-10">
         {/* Featured Article */}
-        <article className="group rounded-3xl border border-slate-200/90 bg-white p-7 sm:p-10 shadow-sm transition-all duration-300 hover:border-orange-300 hover:shadow-lg">
+        <Reveal direction="left">
+          <article className="group rounded-3xl border border-slate-200/90 bg-white p-7 sm:p-10 shadow-sm transition-all duration-300 hover:border-orange-300 hover:shadow-lg">
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
               <div className="flex flex-wrap items-center gap-3">
@@ -78,49 +80,54 @@ export default function BlogPage() {
             </div>
           </div>
         </article>
+        </Reveal>
 
         {/* All Articles Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {rest.map((post, i) => (
-            <article
+            <Reveal
               key={post.slug}
-              className="group card p-7 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_18px_40px_-16px_rgba(254,96,26,0.2)] transition-all duration-300"
+              direction={i % 2 === 0 ? "left" : "right"}
+              delay={(i % 3) * 90}
+              className="h-full"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 border border-orange-100 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-orange-800">
-                  <RiBookOpenLine size={12} />
-                  {post.category}
-                </span>
-                <span className="font-mono text-xs font-bold text-slate-400">
-                  <AnimatedCounter
-                    value={i + 2}
-                    padZero={2}
-                    duration={700}
-                  />
-                </span>
-              </div>
+              <article className="group card h-full p-7 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_18px_40px_-16px_rgba(254,96,26,0.2)] transition-all duration-300">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 border border-orange-100 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-orange-800">
+                    <RiBookOpenLine size={12} />
+                    {post.category}
+                  </span>
+                  <span className="font-mono text-xs font-bold text-slate-400">
+                    <AnimatedCounter
+                      value={i + 2}
+                      padZero={2}
+                      duration={700}
+                    />
+                  </span>
+                </div>
 
-              <h3 className="text-xl! sm:text-[22px]! leading-snug text-slate-900 group-hover:text-orange-800 transition-colors">
-                <Link href={"/blog/" + post.slug}>{post.title}</Link>
-              </h3>
+                <h3 className="text-xl! sm:text-[22px]! leading-snug text-slate-900 group-hover:text-orange-800 transition-colors">
+                  <Link href={"/blog/" + post.slug}>{post.title}</Link>
+                </h3>
 
-              <p className="text-sm sm:text-[15px] text-slate-600">
-                {post.excerpt}
-              </p>
+                <p className="text-sm sm:text-[15px] text-slate-600">
+                  {post.excerpt}
+                </p>
 
-              <div className="mt-auto pt-5 border-t border-slate-100 flex items-center justify-between gap-3 text-xs font-bold text-slate-500">
-                <span className="inline-flex items-center gap-1 font-mono">
-                  <RiTimeLine size={14} className="text-primary" />
-                  {post.readTime}
-                </span>
-                <Link
-                  href={"/blog/" + post.slug}
-                  className="inline-flex items-center gap-1 text-sm font-extrabold text-slate-900 group-hover:text-orange-700 transition-colors"
-                >
-                  Read more <RiArrowRightLine size={16} />
-                </Link>
-              </div>
-            </article>
+                <div className="mt-auto pt-5 border-t border-slate-100 flex items-center justify-between gap-3 text-xs font-bold text-slate-500">
+                  <span className="inline-flex items-center gap-1 font-mono">
+                    <RiTimeLine size={14} className="text-primary" />
+                    {post.readTime}
+                  </span>
+                  <Link
+                    href={"/blog/" + post.slug}
+                    className="inline-flex items-center gap-1 text-sm font-extrabold text-slate-900 group-hover:text-orange-700 transition-colors"
+                  >
+                    Read more <RiArrowRightLine size={16} />
+                  </Link>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
 

@@ -19,6 +19,7 @@ import {
   RiLockPasswordLine,
 } from "react-icons/ri";
 import { CtaBanner, Section } from "../Shared";
+import Reveal from "../Shared/Reveal";
 type Feature = [IconType, string, string, string];
 const reasons: Feature[] = [
   [
@@ -99,15 +100,22 @@ const sectors: Feature[] = [
 function Features({ items }: { items: Feature[] }) {
   return (
     <div className="feature-grid">
-      {items.map(([Icon, title, body, tag]) => (
-        <article className="card" key={title}>
-          <Icon className="icon" />
-          <h3>{title}</h3>
-          <p>{body}</p>
-          <small className="mt-auto pt-3 border-t border-slate-100">
-            {tag}
-          </small>
-        </article>
+      {items.map(([Icon, title, body, tag], i) => (
+        <Reveal
+          key={title}
+          direction={i % 2 === 0 ? "left" : "right"}
+          delay={(i % 4) * 80}
+          className="h-full"
+        >
+          <article className="card h-full">
+            <Icon className="icon" />
+            <h3>{title}</h3>
+            <p>{body}</p>
+            <small className="mt-auto pt-3 border-t border-slate-100">
+              {tag}
+            </small>
+          </article>
+        </Reveal>
       ))}
     </div>
   );
@@ -186,20 +194,27 @@ export function Tools() {
               ],
             ],
           ] as const
-        ).map(([Icon, title, list]) => (
-          <article key={title} className="card">
-            <Icon className="icon" />
-            <h3>{title}</h3>
-            {list.map((t) => (
-              <div
-                key={t}
-                className="flex gap-2 text-slate-600 items-center text-sm"
-              >
-                <RiCheckLine className="text-teal-700" size={16} />
-                {t}
-              </div>
-            ))}
-          </article>
+        ).map(([Icon, title, list], i) => (
+          <Reveal
+            key={title}
+            direction={i % 2 === 0 ? "left" : "right"}
+            delay={i * 80}
+            className="h-full"
+          >
+            <article className="card h-full">
+              <Icon className="icon" />
+              <h3>{title}</h3>
+              {list.map((t) => (
+                <div
+                  key={t}
+                  className="flex gap-2 text-slate-600 items-center text-sm"
+                >
+                  <RiCheckLine className="text-teal-700" size={16} />
+                  {t}
+                </div>
+              ))}
+            </article>
+          </Reveal>
         ))}
       </div>
     </Section>

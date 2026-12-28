@@ -7,6 +7,10 @@ import {
   RiCheckLine,
   RiFileCopyLine,
 } from "react-icons/ri";
+import Reveal from "../Shared/Reveal";
+import { catalog } from "../Header/catalog";
+
+const serviceOptions = catalog.map((group) => group.title);
 
 const budgetOptions = [
   "Under $2,500",
@@ -47,6 +51,8 @@ const fieldClass =
   "mt-0! w-full rounded-lg! border-slate-200! bg-white! px-3.5! py-3! text-sm! font-medium! text-slate-900 placeholder:text-slate-400 focus:border-primary! focus:outline-none focus:ring-2 focus:ring-orange-100 transition";
 
 export default function Contact() {
+  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [serviceError, setServiceError] = useState(false);
   const [brief, setBrief] = useState("");
   const [copied, setCopied] = useState(false);
   const websiteRef = useRef<HTMLInputElement>(null);
@@ -58,8 +64,22 @@ export default function Contact() {
     }
   }, []);
 
+  function toggleService(service: string) {
+    setBrief("");
+    setServiceError(false);
+    setSelectedServices((prev) =>
+      prev.includes(service)
+        ? prev.filter((item) => item !== service)
+        : [...prev, service],
+    );
+  }
+
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (selectedServices.length === 0) {
+      setServiceError(true);
+      return;
+    }
     const formData = new FormData(e.currentTarget);
     const firstName = String(formData.get("FirstName") ?? "").trim();
     const lastName = String(formData.get("LastName") ?? "").trim();
@@ -71,6 +91,7 @@ export default function Contact() {
       `Website: ${String(formData.get("Website") ?? "").trim() || "Not provided"}`,
       `Email: ${String(formData.get("Email") ?? "").trim()}`,
       `Phone: ${phone || "Not provided"}`,
+      `Services Needed: ${selectedServices.join(", ")}`,
       `Monthly Marketing Budget: ${String(formData.get("Budget") ?? "").trim()}`,
       `Company Size: ${String(formData.get("CompanySize") ?? "").trim()}`,
       `How they heard about Bayshore: ${String(formData.get("Source") ?? "").trim() || "Not provided"}`,
@@ -112,11 +133,12 @@ export default function Contact() {
       <div className="wrap relative z-10">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Crisp White Form Card */}
-          <form
-            onChange={() => setBrief("")}
-            onSubmit={handleSubmit}
-            className="lg:col-span-6 rounded-[28px] bg-white p-6 sm:p-9 text-slate-900 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] ring-1 ring-white/20"
-          >
+          <Reveal direction="left" className="lg:col-span-6">
+            <form
+              onChange={() => setBrief("")}
+              onSubmit={handleSubmit}
+              className="rounded-[28px] bg-white p-6 sm:p-9 text-slate-900 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] ring-1 ring-white/20"
+            >
             <h1 className="text-3xl sm:text-[36px] font-black tracking-tight text-[#df4504] leading-tight">
               Experience Real Results
             </h1>
@@ -237,7 +259,42 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Row 5: How did you hear about Bayshore? */}
+              {/* Row 5: Services Needed */}
+              <fieldset className="pt-1">
+                <legend className="mb-2 text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                  Services You Need <span className="text-[#df4504]">*</span>
+                </legend>
+                <div className="flex flex-wrap gap-2">
+                  {serviceOptions.map((service) => {
+                    const active = selectedServices.includes(service);
+                    return (
+                      <button
+                        key={service}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => toggleService(service)}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+                          active
+                            ? "border-[#df4504] bg-orange-50 text-[#df4504] shadow-xs"
+                            : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-orange-300 hover:bg-orange-50/50 hover:text-orange-800"
+                        }`}
+                      >
+                        {active && (
+                          <RiCheckLine size={14} className="text-[#df4504]" />
+                        )}
+                        {service}
+                      </button>
+                    );
+                  })}
+                </div>
+                {serviceError && (
+                  <p className="mt-2 text-xs font-bold text-red-600">
+                    Please select at least one service.
+                  </p>
+                )}
+              </fieldset>
+
+              {/* Row 6: How did you hear about Bayshore? */}
               <input
                 name="Source"
                 type="text"
@@ -327,9 +384,11 @@ export default function Contact() {
               )}
             </div>
           </form>
+          </Reveal>
 
           {/* Right Column: Exact Same-to-Same 3-Step Guide & Office Details */}
-          <div className="lg:col-span-6 lg:pl-4">
+          <Reveal direction="right" delay={120} className="lg:col-span-6 lg:pl-4">
+          <div>
             <div className="flex items-start gap-4">
               <span
                 aria-hidden="true"
@@ -402,6 +461,7 @@ export default function Contact() {
               </div>
             </div>
           </div>
+          </Reveal>
         </div>
       </div>
     </section>

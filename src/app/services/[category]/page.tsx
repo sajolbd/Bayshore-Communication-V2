@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { catalog } from "@/components/Header/catalog";
 import { CtaBanner } from "@/components/Shared";
+import Reveal from "@/components/Shared/Reveal";
 import { notFound } from "next/navigation";
 export function generateStaticParams() {
   return catalog.map((g) => ({ category: g.slug }));
@@ -24,17 +25,21 @@ export default async function Category({
             {group.title}
           </h1>
           <div className="grid md:grid-cols-2 gap-5">
-            {group.items.map((item) => (
-              <article
+            {group.items.map((item, i) => (
+              <Reveal
                 key={item.name}
-                className="card"
+                direction={i % 2 === 0 ? "left" : "right"}
+                delay={(i % 2) * 90}
+                className="h-full"
               >
-                <h2 className="text-2xl! my-0!">{item.name}</h2>
-                <p>{item.description}</p>
-                <Link href="/contact" className="link">
-                  Get a proposal →
-                </Link>
-              </article>
+                <article className="card h-full">
+                  <h2 className="text-2xl! my-0!">{item.name}</h2>
+                  <p>{item.description}</p>
+                  <Link href="/contact" className="link">
+                    Get a proposal →
+                  </Link>
+                </article>
+              </Reveal>
             ))}
           </div>
           <CtaBanner

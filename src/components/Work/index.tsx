@@ -9,6 +9,7 @@ import {
 } from "react-icons/ri";
 import { Section } from "../Shared";
 import AnimatedCounter from "../Shared/AnimatedCounter";
+import Reveal from "../Shared/Reveal";
 import { projects } from "./projects";
 
 type Project = (typeof projects)[number];
@@ -66,42 +67,46 @@ export default function Work() {
         ))}
       </div>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {results.slice(0, expanded ? results.length : 3).map((p) => (
-          <article
+        {results.slice(0, expanded ? results.length : 3).map((p, i) => (
+          <Reveal
             key={p.domain}
-            className="card overflow-hidden group hover:shadow-lg transition-shadow"
+            direction={i % 2 === 0 ? "left" : "right"}
+            delay={(i % 3) * 90}
+            className="h-full"
           >
-            <button
-              aria-label={"Preview " + p.name}
-              className="-mx-6 -mt-6 overflow-hidden cursor-pointer border-b border-slate-100"
-              onClick={() => {
-                select(p);
-                dialog.current?.showModal();
-              }}
-            >
-              <Image
-                src={"/projects/" + p.domain + ".webp"}
-                width={1088}
-                height={680}
-                unoptimized
-                alt={p.name + " homepage"}
-                className="w-full motion-safe:transition-transform duration-500 group-hover:scale-105"
-              />
-            </button>
-            <small>{p.category}</small>
-            <h3>{p.name}</h3>
-            <p>{p.description}</p>
-            <div className="flex flex-wrap items-center justify-between gap-3 mt-auto pt-4 border-t border-slate-100 text-sm">
-              <Link
-                href={"/case-studies/" + p.domain}
-                className="font-bold flex gap-2 items-center hover:text-orange-700"
-                aria-label={"Case study for " + p.name}
+            <article className="card h-full overflow-hidden group hover:shadow-lg transition-shadow">
+              <button
+                aria-label={"Preview " + p.name}
+                className="-mx-6 -mt-6 overflow-hidden cursor-pointer border-b border-slate-100"
+                onClick={() => {
+                  select(p);
+                  dialog.current?.showModal();
+                }}
               >
-                Case study <RiArrowRightLine size={16} />
-              </Link>
-              <Visit project={p} />
-            </div>
-          </article>
+                <Image
+                  src={"/projects/" + p.domain + ".webp"}
+                  width={1088}
+                  height={680}
+                  unoptimized
+                  alt={p.name + " homepage"}
+                  className="w-full motion-safe:transition-transform duration-500 group-hover:scale-105"
+                />
+              </button>
+              <small>{p.category}</small>
+              <h3>{p.name}</h3>
+              <p>{p.description}</p>
+              <div className="flex flex-wrap items-center justify-between gap-3 mt-auto pt-4 border-t border-slate-100 text-sm">
+                <Link
+                  href={"/case-studies/" + p.domain}
+                  className="font-bold flex gap-2 items-center hover:text-orange-700"
+                  aria-label={"Case study for " + p.name}
+                >
+                  Case study <RiArrowRightLine size={16} />
+                </Link>
+                <Visit project={p} />
+              </div>
+            </article>
+          </Reveal>
         ))}
       </div>
       {results.length > 3 && (

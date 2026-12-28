@@ -3,6 +3,8 @@ export type BlogPost = {
   category: string;
   title: string;
   excerpt: string;
+  image: string;
+  imageAlt: string;
   readTime: string;
   published: string;
   takeaways: readonly string[];
@@ -20,6 +22,9 @@ export const posts: readonly BlogPost[] = [
       "How to Structure Service Pages for Both Google SEO and AI Search",
     excerpt:
       "Clear headings, direct answers and real project evidence help both traditional search crawlers and AI answer engines recommend your business.",
+    image: "/blog/seo-and-ai-search-service-pages.webp",
+    imageAlt:
+      "Abstract glowing search nodes and structured hierarchy cards for SEO and AI search",
     readTime: "5 min read",
     published: "December 2026",
     takeaways: [
@@ -49,6 +54,9 @@ export const posts: readonly BlogPost[] = [
       "What Makes a Clinic or Law Firm Homepage Convert First-Time Visitors",
     excerpt:
       "First-time visitors arrive either ready to call or still comparing options. A clear opening screen serves both journeys without clutter.",
+    image: "/blog/homepage-conversion-for-clinics-and-law-firms.webp",
+    imageAlt:
+      "Laptop and smartphone displaying clean conversion-focused website wireframes",
     readTime: "6 min read",
     published: "December 2026",
     takeaways: [
@@ -78,6 +86,9 @@ export const posts: readonly BlogPost[] = [
       "WordPress vs. Custom Next.js: Choosing the Right Stack for Your Team",
     excerpt:
       "The best platform depends on how often your team edits pages, what integrations you need and how fast your site must perform on mobile.",
+    image: "/blog/wordpress-vs-custom-nextjs.webp",
+    imageAlt:
+      "Modular content blocks compared alongside layered custom engineering architecture",
     readTime: "5 min read",
     published: "November 2026",
     takeaways: [
@@ -106,6 +117,9 @@ export const posts: readonly BlogPost[] = [
     title: "A Practical Pre-Launch Checklist for Faster, Safer Website Releases",
     excerpt:
       "Before pointing your domain to a new website, verify redirects, mobile speed, forms, tracking and account access to prevent launch-day surprises.",
+    image: "/blog/pre-launch-website-checklist.webp",
+    imageAlt:
+      "Security shield, speed gauge arc and verified launch checkmark in 3D editorial style",
     readTime: "4 min read",
     published: "November 2026",
     takeaways: [
@@ -134,6 +148,9 @@ export const posts: readonly BlogPost[] = [
     title: "Why Industry-Specific Landing Pages Outperform Generic Service Lists",
     excerpt:
       "A contractor searching for construction bookkeeping and a clinic looking for patient SEO want proof you understand their exact industry.",
+    image: "/blog/industry-specific-landing-pages.webp",
+    imageAlt:
+      "Three tailored browser landing page cards fanned neatly in perspective",
     readTime: "5 min read",
     published: "October 2026",
     takeaways: [
@@ -162,6 +179,9 @@ export const posts: readonly BlogPost[] = [
     title: "Measuring Qualified Enquiries Without Breaking Visitor Privacy",
     excerpt:
       "Track which pages, search terms and channels drive real calls and form submissions—while keeping sensitive client details out of analytics.",
+    image: "/blog/privacy-safe-enquiry-tracking.webp",
+    imageAlt:
+      "Rising frosted-glass analytics bars protected behind a privacy shield",
     readTime: "4 min read",
     published: "October 2026",
     takeaways: [
